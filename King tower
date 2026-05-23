@@ -1,0 +1,65 @@
+if game.CoreGui:FindFirstChild("DeltaMenu") then
+    game.CoreGui.DeltaMenu:Destroy()
+end
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "DeltaMenu"
+screenGui.Parent = game.CoreGui
+
+-- Кнопка открытия меню
+local openButton = Instance.new("TextButton")
+openButton.Size = UDim2.new(0, 50, 0, 50)
+openButton.Position = UDim2.new(0.5, -25, 0.9, -25)
+openButton.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+openButton.Text = "Abiss hub"
+openButton.TextColor3 = Color3.new(1, 1, 1)
+openButton.TextScaled = true
+openButton.Active = true
+openButton.Draggable = true
+openButton.Visible = true
+openButton.Parent = screenGui
+
+-- Большое черное меню
+local menuFrame = Instance.new("Frame")
+menuFrame.Size = UDim2.new(0, 400, 0, 280)
+menuFrame.Position = UDim2.new(0.5, -200, 0.5, -140)
+menuFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+menuFrame.BorderSizePixel = 2
+menuFrame.Parent = screenGui
+menuFrame.Visible = false
+menuFrame.Active = true
+menuFrame.Draggable = true
+
+-- Маленький заголовок "Abiss hub" в левом верхнем углу
+local title = Instance.new("TextLabel")
+title.Text = "Abiss hub"
+title.Size = UDim2.new(0, 80, 0, 20) -- уменьшили размер
+title.Position = UDim2.new(0, 10, 0, 5)
+title.BackgroundTransparency = 1
+title.TextScaled = false -- отключено масштабирование
+title.TextSize = 16 -- меньший размер шрифта
+title.TextColor3 = Color3.new(1, 1, 1)
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Font = Enum.Font.SourceSansBold
+title.Parent = menuFrame
+
+-- Кнопка крестик в правом верхнем углу
+local closeButton = Instance.new("TextButton")
+closeButton.Text = "✖"
+closeButton.Font = Enum.Font.SourceSansBold
+closeButton.TextColor3 = Color3.new(1, 1, 1)
+closeButton.TextScaled = true
+closeButton.BackgroundTransparency = 1
+closeButton.Size = UDim2.new(0, 40, 0, 40)
+closeButton.Position = UDim2.new(1, -45, 0, 5)
+closeButton.ZIndex = 2
+closeButton.Parent = menuFrame
+
+-- Открыть и закрыть меню
+local function openMenu()
+    menuFrame.Visible = true
+    openButton.Visible = false
+end
+
+local function closeMenu()
+    menuFrame.Visib
